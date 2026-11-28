@@ -35,8 +35,8 @@ I'm building it one stage at a time, and writing an article about each stage: wh
 
 | Stage | Topic | Status |
 | --- | --- | --- |
-| 1 | Creating a payment and storing money safely | In progress |
-| 2 | Payment lifecycle and transaction states | Planned |
+| 1 | Creating a payment and storing money safely | Done |
+| 2 | Payment lifecycle and transaction states | In progress |
 | 3 | Secure payment token handling | Planned |
 | 4 | Idempotency and duplicate payment prevention | Planned |
 | 5 | Double-entry ledger | Planned |
@@ -60,6 +60,7 @@ Setup instructions will be added once stage 1 is complete.
 ## Articles
 
 1. [What really happens after you click Pay? Building PayFlow to find out](https://www.linkedin.com/pulse/what-really-happens-after-you-click-pay-building-payflow-durgesh-more-ycn1c)
+2. [Why payment systems never use decimals for money.](https://www.linkedin.com/pulse/why-payment-systems-never-use-decimals-money-durgesh-more-gstjf)
 
 ## Author
 
