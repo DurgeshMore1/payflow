@@ -22,6 +22,13 @@ public class Payment {
     @Column(nullable = false, updatable = false)
     private Instant createdAt;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    private PaymentStatus status;
+
+    @Column(name = "updated_at", nullable = false )
+    private Instant updatedAt;
+
 
     protected Payment(){}
 
@@ -29,7 +36,9 @@ public class Payment {
     public Payment(long amountInPaise, String currency){
         this.amountInPaise =amountInPaise;
         this.currency =currency;
+        this.status =PaymentStatus.CREATED;
         this.createdAt = Instant.now();
+        this.updatedAt = this.createdAt;
     }
 
     public Long getId() {
@@ -62,5 +71,27 @@ public class Payment {
 
     public void setCreatedAt(Instant createdAt) {
         this.createdAt = createdAt;
+    }
+
+    public Instant getUpdatedAt() {
+        return updatedAt;
+    }
+
+    public void setUpdatedAt(Instant updatedAt) {
+        this.updatedAt = updatedAt;
+    }
+
+    public PaymentStatus getStatus() {
+        return status;
+    }
+
+    public void  moveTo(PaymentStatus next){
+
+        if(!status.canMoveTO(next)){
+            throw new InvalidStatusChangeException(status,next);
+        }
+
+        this.status =next;
+        this.updatedAt = Instant.now();
     }
 }

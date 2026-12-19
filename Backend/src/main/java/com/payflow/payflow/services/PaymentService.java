@@ -1,6 +1,8 @@
 package com.payflow.payflow.services;
 
 import com.payflow.payflow.model.Payment;
+import com.payflow.payflow.model.PaymentNotFoundException;
+import com.payflow.payflow.model.PaymentStatus;
 import com.payflow.payflow.repository.PaymentRepository;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
@@ -27,4 +29,11 @@ public class PaymentService {
         return  paymentRepository.findAll(Sort.by(Sort.Direction.DESC, "createdAt"));
     }
 
+    public Payment changeStatus(Long id, PaymentStatus newStatus){
+
+        Payment payment = paymentRepository.findById(id).orElseThrow(()->new PaymentNotFoundException(id));
+        payment.moveTo(newStatus);
+        return paymentRepository.save(payment);
+
+    }
 }

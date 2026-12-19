@@ -1,6 +1,7 @@
 package com.payflow.payflow.web;
 
 import com.payflow.payflow.model.Payment;
+import com.payflow.payflow.model.PaymentStatus;
 import com.payflow.payflow.services.PaymentService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
@@ -24,6 +25,8 @@ public class PaymentController {
             @Min(value = 100, message = "Minimum amount is ₹1 (100 paise)")
             long amountInPaise){}
 
+    public record changeStatusRequest(@NotNull(message = "Status is required")PaymentStatus status){}
+
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public Payment createPayment(@Valid @RequestBody CreatePaymentRequest request){
@@ -33,5 +36,10 @@ public class PaymentController {
     @GetMapping
     public List<Payment> list(){
         return paymentService.listAll();
+    }
+
+    @PostMapping("/{id}/status")
+    public Payment changeStatus(@PathVariable Long id, @Valid @RequestBody changeStatusRequest request){
+        return  paymentService.changeStatus(id, request.status());
     }
 }
