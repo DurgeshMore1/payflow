@@ -64,7 +64,7 @@ Setup instructions will be added once stage 1 is complete.
 
 ## Author
 
-**[Durgesh More]**, software developer working with Java, Spring Boot and React.
+**[Durgesh More](https://github.com/DurgeshMore1)**, software developer working with Java, Spring Boot and React.
 
 - LinkedIn: [www.linkedin.com/in/durgesh-more](www.linkedin.com/in/durgesh-more)
 - Email: durgeshmore809@gmail.com
