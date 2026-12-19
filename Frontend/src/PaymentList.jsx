@@ -56,7 +56,9 @@ export function PaymentList(){
     if (payments.length === 0) return <p>No payments yet. Create one in Postman.</p>
 
     return (
-        <table style={{ borderCollapse: 'collapse', width: '100%', maxWidth: 720 }}>
+        <>
+        <h1>Payment table</h1>
+        <table style={{ borderCollapse: 'collapse', width: '100%', maxWidth: 720,  margin: '0 auto' }}>
             <thead>
             <tr style={{ textAlign: 'left', borderBottom: '2px solid #D0D5DD' }}>
                 <th style={{ padding: 8 }}>ID</th>
@@ -76,6 +78,7 @@ export function PaymentList(){
             ))}
             </tbody>
         </table>
+        </>
     )
 
 }
